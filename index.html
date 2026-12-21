@@ -19,6 +19,7 @@
   --gradient:linear-gradient(135deg,#17324d,#2d5a85);
   --shadow:0 8px 24px rgba(23,50,77,.08);
   --radius:16px;
+  --wm:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='160'%3E%3Ctext%20x='110'%20y='55'%20transform='rotate(-45%20110%2055)'%20text-anchor='middle'%20font-family='Arial'%20font-size='15'%20font-weight='600'%20fill='%2317324d'%20fill-opacity='0.16'%3EMuhammad%20Faqih%20Mursofa%3C/text%3E%3Ctext%20x='0'%20y='145'%20transform='rotate(-45%200%20145)'%20text-anchor='middle'%20font-family='Arial'%20font-size='15'%20font-weight='600'%20fill='%2317324d'%20fill-opacity='0.16'%3EMuhammad%20Faqih%20Mursofa%3C/text%3E%3Ctext%20x='220'%20y='145'%20transform='rotate(-45%20220%20145)'%20text-anchor='middle'%20font-family='Arial'%20font-size='15'%20font-weight='600'%20fill='%2317324d'%20fill-opacity='0.16'%3EMuhammad%20Faqih%20Mursofa%3C/text%3E%3C/svg%3E");
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -81,12 +82,12 @@ section{padding:90px 0;scroll-margin-top:80px}
 .hero-socials{display:flex;gap:12px}
 .soc{width:42px;height:42px;border-radius:10px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--navy);transition:.3s;text-decoration:none}
 .soc:hover{background:var(--navy);color:#fff;transform:translateY(-3px)}
-.hero-stats{display:flex;gap:44px;margin-top:28px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:36px;margin-top:28px;flex-wrap:wrap}
 .stat-num{font-family:'Poppins';font-size:1.9rem;font-weight:800;color:var(--navy)}
-.stat-label{color:var(--muted);font-size:.82rem}
+.stat-label{color:var(--muted);font-size:.8rem;max-width:150px}
 .hero-photo{position:relative;width:320px;height:320px;margin:0 auto}
-.photo-ring{width:100%;height:100%;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px #fff,0 25px 55px rgba(23,50,77,.3)}
-.photo-ring img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.photo-ring{position:relative;width:100%;height:100%;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px #fff,0 25px 55px rgba(23,50,77,.3)}
+.photo-ring img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .photo-initials{font-family:'Poppins';font-size:5.2rem;font-weight:800;color:#fff;letter-spacing:3px}
 .float-chip{position:absolute;background:#fff;padding:8px 15px;border-radius:999px;font-size:.82rem;font-weight:600;box-shadow:0 8px 22px rgba(23,50,77,.18);display:flex;align-items:center;gap:8px;animation:float 4.5s ease-in-out infinite;white-space:nowrap;color:var(--navy)}
 .float-chip i{color:var(--gold)}
@@ -101,7 +102,8 @@ section{padding:90px 0;scroll-margin-top:80px}
 
 .about-grid{display:grid;grid-template-columns:350px 1fr;gap:42px;align-items:start}
 .info-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;text-align:center}
-.avatar{width:140px;height:140px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-size:2.6rem;font-weight:800;color:#fff;letter-spacing:2px;margin:0 auto 16px}
+.avatar{position:relative;width:140px;height:140px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-size:2.6rem;font-weight:800;color:#fff;letter-spacing:2px;margin:0 auto 16px;overflow:hidden}
+.avatar img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .info-card h3{font-size:1.15rem}
 .info-card .role{color:var(--gold);font-weight:600;font-size:.88rem;margin-bottom:14px}
 .info-list{text-align:left;margin-top:12px;list-style:none}
@@ -140,13 +142,22 @@ section{padding:90px 0;scroll-margin-top:80px}
 .resp-group ul li{margin-bottom:6px}
 .resp-group ul li strong{color:var(--text)}
 
-/* ===== Collapse (Proyek Kuliah) ===== */
+/* ===== Collapse ===== */
 .collapse-toggle{display:inline-flex;align-items:center;gap:9px;margin:6px 0 0;padding:9px 22px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;font-family:'Poppins';font-weight:600;font-size:.83rem;cursor:pointer;transition:.3s}
 .collapse-toggle:hover{background:var(--navy);color:#fff}
 .collapse-toggle i{font-size:.75rem;transition:transform .3s}
 .collapse-toggle.open i{transform:rotate(180deg)}
 .collapse-box{max-height:0;overflow:hidden;transition:max-height .7s ease}
 .collapse-box.open{max-height:2600px}
+
+/* Toggle emas "Lihat Sertifikat" */
+.cert-toggle{display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;color:var(--gold);cursor:pointer}
+.cert-toggle:hover{text-decoration:underline}
+.cert-toggle i{font-size:.75rem}
+.cert-toggle .ci-open{display:none}
+.cert-toggle.open .ci-down{display:none}
+.cert-toggle.open .ci-open{display:inline}
+.cert-links{margin-top:10px}
 
 .doc-label{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:.9rem;margin:22px 0 12px;font-family:'Poppins'}
 .doc-label i{color:var(--gold)}
@@ -158,6 +169,10 @@ section{padding:90px 0;scroll-margin-top:80px}
 .doc-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .doc-item figcaption{padding:10px 13px;font-size:.79rem;color:var(--muted);border-top:1px solid var(--border)}
 .doc-note{font-size:.8rem;color:var(--muted);margin-top:12px;font-style:italic}
+
+/* ===== Watermark ===== */
+.wm-wrap{position:relative}
+.wm-wrap::after,.lb-frame.wm::after{content:'';position:absolute;inset:0;background:var(--wm);pointer-events:none}
 
 .case-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 36px;margin-bottom:32px;border-top:4px solid var(--navy)}
 .case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px}
@@ -181,7 +196,7 @@ section{padding:90px 0;scroll-margin-top:80px}
 .metric{font-family:'Poppins';font-size:2.3rem;font-weight:800;color:var(--navy);line-height:1}
 .result-box p{color:var(--text);font-size:.92rem}
 
-/* ===== Testimoni (slider 1 kartu aktif — anti geser kacau) ===== */
+/* ===== Testimoni (slider) ===== */
 .testi-wrap{max-width:760px;margin:0 auto}
 .testi-stage{position:relative;border-radius:var(--radius)}
 .testi-stage.measuring .testi-card{display:block;position:absolute;top:0;left:0;width:100%;visibility:hidden}
@@ -210,8 +225,6 @@ section{padding:90px 0;scroll-margin-top:80px}
 .cert-meta{color:var(--muted);font-size:.86rem;margin-bottom:3px}
 .cert-meta i{width:18px;color:var(--navy)}
 .cert-no{font-size:.75rem;color:#8a94a3;background:#f1f4f8;padding:4px 10px;border-radius:6px;display:inline-block;margin:8px 0 4px;font-family:monospace}
-.cert-link{display:inline-block;margin-top:10px;font-size:.85rem;font-weight:600;color:var(--gold);text-decoration:none}
-.cert-link:hover{text-decoration:underline}
 
 .skills-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;max-width:1000px;margin:0 auto}
 .skill-box{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
@@ -245,7 +258,8 @@ footer small{color:#7d90a3}
 
 .lightbox{position:fixed;inset:0;background:rgba(12,22,33,.88);display:flex;align-items:center;justify-content:center;z-index:2000;opacity:0;pointer-events:none;transition:.3s;padding:26px;flex-direction:column;gap:12px}
 .lightbox.show{opacity:1;pointer-events:auto}
-.lightbox img{max-width:92%;max-height:84vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-frame{position:relative;display:inline-block}
+.lb-frame img{display:block;max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .lb-cap{color:#cfd9e3;font-size:.88rem}
 .lb-close{position:absolute;top:18px;right:22px;background:none;border:none;color:#fff;font-size:1.7rem;cursor:pointer}
 #toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:10px;background:var(--navy);color:#fff;border:none;cursor:pointer;font-size:1rem;opacity:0;pointer-events:none;transition:.3s;z-index:999;box-shadow:0 8px 18px rgba(23,50,77,.35)}
@@ -267,7 +281,7 @@ footer small{color:#7d90a3}
 @media(max-width:600px){
   section{padding:68px 0}
   .pillars,.doc-gallery,.certs-grid,.form-row{grid-template-columns:1fr}
-  .hero-stats{gap:26px}
+  .hero-stats{gap:24px}
   .case-card{padding:24px 22px}
   .case-metrics{grid-template-columns:1fr 1fr}
   .testi-card{padding:22px 20px 18px}
@@ -315,7 +329,7 @@ footer small{color:#7d90a3}
         </div>
         <div class="vs-item">
           <div class="vs-head"><i class="fa-solid fa-file-shield"></i><h4>PROCESSES</h4></div>
-          <p>SOP, Work Instructions, business process flows &amp; risk-based internal audit pada 5 sistem manajemen</p>
+          <p>10 Dokumen Mutu (SOP, WI, STD, FRM) telah dibuat &amp; diterapkan — didukung risk-based internal audit</p>
         </div>
         <div class="vs-item">
           <div class="vs-head"><i class="fa-solid fa-people-arrows"></i><h4>PEOPLE DEVELOPMENT</h4></div>
@@ -334,9 +348,10 @@ footer small{color:#7d90a3}
       </div>
       <div class="hero-stats">
         <div><div class="stat-num" data-target="3" data-suffix="+">0</div><div class="stat-label">Tahun Pengalaman</div></div>
-        <div><div class="stat-num" data-target="5" data-suffix="">0</div><div class="stat-label">Sistem Manajemen</div></div>
-        <div><div class="stat-num" data-target="4" data-suffix="">0</div><div class="stat-label">Sertifikasi &amp; Training</div></div>
-        <div><div class="stat-num" data-target="3" data-suffix="">0</div><div class="stat-label">Inisiatif Improvement Utama</div></div>
+        <div><div class="stat-num" data-target="10" data-suffix="">0</div><div class="stat-label">Dokumen Mutu (SOP, WI, STD, FRM)</div></div>
+        <div><div class="stat-num" data-target="9" data-suffix="">0</div><div class="stat-label">Suggestion System &amp; QCP</div></div>
+        <div><div class="stat-num" data-target="5" data-suffix="">0</div><div class="stat-label">Sertifikasi &amp; Training</div></div>
+        <div><div class="stat-num" data-target="4" data-suffix="">0</div><div class="stat-label">Inisiatif Improvement Utama</div></div>
       </div>
     </div>
     <div class="hero-photo reveal d-2">
@@ -362,11 +377,11 @@ footer small{color:#7d90a3}
     </div>
     <div class="about-grid">
       <div class="info-card reveal">
-        <div class="avatar">MF</div>
+        <div class="avatar"><span>MF</span></div>
         <h3>Muhammad Faqih Mursofa</h3>
         <p class="role">People &amp; System Development — Logistics Dept.</p>
         <ul class="info-list">
-          <li><i class="fa-solid fa-location-dot"></i><span><strong>Domisili:</strong> Cianjur, Indonesia</span></li>
+          <li><i class="fa-solid fa-location-dot"></i><span><strong>Domisili:</strong> Jakarta Barat, Indonesia</span></li>
           <li><i class="fa-solid fa-graduation-cap"></i><span><strong>Pendidikan:</strong> S1 Teknik Mesin, Undip</span></li>
           <li><i class="fa-solid fa-envelope"></i><span><strong>Email:</strong> faqihmrsf@gmail.com</span></li>
           <li><i class="fa-brands fa-whatsapp"></i><span><strong>WA:</strong> +62 896-0528-2979</span></li>
@@ -376,14 +391,14 @@ footer small{color:#7d90a3}
       </div>
       <div class="about-text reveal d-1">
         <p><strong>Persimpangan <em>systems–processes–people</em> itu berawal dari bangku Teknik Mesin Universitas Diponegoro (IPK 3.59).</strong> Latar belakang engineering membentuk cara saya memecahkan masalah: sistematis, terukur, dan berorientasi solusi — mindset yang kini saya terapkan bukan pada mesin, melainkan pada sistem dan proses organisasi.</p>
-        <p>Pada <strong>2023</strong>, saya memulai karier di <strong>PT Bina Sarana Sukses</strong> sebagai <em>Management Development Officer</em>. Di sinilah fondasi saya dibangun: bermitra dengan Top Management dalam strategic planning, melaksanakan risk-based internal audit, hingga terlibat langsung dalam standardisasi sistem manajemen (Quality, K3, Environmental &amp; Mining, Anti-Bribery, dan Social Responsibility).</p>
+        <p>Pada <strong>2023</strong>, saya memulai karier di <strong>PT Bina Sarana Sukses</strong> sebagai <em>Management Development Officer</em>. Di sinilah fondasi saya dibangun: bermitra dengan Top Management dalam strategic planning, melaksanakan risk-based internal audit, hingga terlibat langsung dalam penyusunan dokumen mutu &amp; standardisasi proses organisasi.</p>
         <p>Kini, sebagai <strong>People and System Development di Logistics Dept.</strong>, saya mengembangkan <strong>sistem &amp; proses logistik</strong> — termasuk implementasi SAP Warehouse Management (WM) — menerjemahkan kebutuhan bisnis menjadi solusi sistem, menyusun SOP &amp; Work Instruction, sekaligus bertanggung jawab atas <strong>pengembangan kompetensi karyawan</strong>: workforce planning, recruitment, competency gap analysis, dan training development. Saya belajar satu hal penting: <em>sistem terbaik sekalipun tidak akan berjalan tanpa orang yang kompeten di baliknya.</em></p>
         <div class="highlight-box">
-          💡 <strong>Filosofi saya:</strong> Sistem yang baik dibangun di atas proses yang terstandar — dan dijalankan oleh orang yang kompeten. Karena itu saya tidak hanya membangun sistem &amp; proses, tetapi juga mengambil tanggung jawab penuh atas <strong>pengembangan kompetensi karyawan</strong> agar setiap perubahan benar-benar berjalan di lapangan. Saat ini saya terbuka untuk peluang baru di bidang <strong>People &amp; System Development, Organizational Development, atau Business Process Improvement</strong>. Mari terhubung!
+          💡 <strong>Filosofi saya:</strong> Sistem yang baik dibangun di atas proses yang terstandar — dan dijalankan oleh orang yang kompeten. Saya membuktikannya lewat <strong>10 Dokumen Mutu (SOP, WI, STD, FRM)</strong>, <strong>8 Suggestion System</strong>, dan <strong>1 QCP</strong> yang telah saya tangani — sambil mengambil tanggung jawab penuh atas <strong>pengembangan kompetensi karyawan</strong> agar setiap perubahan benar-benar berjalan di lapangan. Saat ini saya terbuka untuk peluang baru di bidang <strong>People &amp; System Development, Organizational Development, atau Business Process Improvement</strong>. Mari terhubung!
         </div>
         <div class="pillars">
           <div class="pillar"><i class="fa-solid fa-gears"></i><h4>System Development</h4><p>Pengembangan sistem logistik &amp; penerjemahan business requirements</p></div>
-          <div class="pillar"><i class="fa-solid fa-clipboard-check"></i><h4>Process Standardization</h4><p>SOP, Work Instruction, internal audit, ISO management systems</p></div>
+          <div class="pillar"><i class="fa-solid fa-clipboard-check"></i><h4>Process Standardization</h4><p>Dokumen mutu (SOP, WI, STD, FRM), internal audit, standardisasi proses</p></div>
           <div class="pillar"><i class="fa-solid fa-people-arrows"></i><h4>People Development</h4><p>Workforce planning, competency analysis, training</p></div>
         </div>
       </div>
@@ -497,7 +512,7 @@ footer small{color:#7d90a3}
       <span class="section-tag">Work Experience</span>
       <h2 class="section-title">Riwayat Pekerjaan</h2>
       <div class="title-bar"></div>
-      <p class="section-desc">Detail peran, tanggung jawab, dan dokumentasi kegiatan di lapangan.</p>
+      <p class="section-desc">Detail peran dan tanggung jawab di lapangan.</p>
     </div>
     <div class="timeline">
 
@@ -518,9 +533,9 @@ footer small{color:#7d90a3}
           </div>
 
           <div class="resp-group">
-            <div class="resp-title"><i class="fa-solid fa-file-lines"></i> Standardisasi Proses &amp; Prosedur</div>
+            <div class="resp-title"><i class="fa-solid fa-file-lines"></i> Penyusunan &amp; Penanganan Dokumen Mutu</div>
             <ul>
-              <li>Menyusun &amp; menstandardisasi <strong>SOP, Work Instruction, business process flows,</strong> dan <strong>operational forms</strong> untuk mendukung implementasi sistem &amp; operational governance</li>
+              <li>Menangani &amp; menyusun <strong>10 Dokumen Mutu</strong> — mencakup <strong>SOP</strong> (Standard Operating Procedure), <strong>WI</strong> (Work Instruction), <strong>STD</strong> (Standard), dan <strong>FRM</strong> (Form) — sebagai fondasi standarisasi operasional &amp; operational governance</li>
               <li>Menganalisis proses bisnis existing, mengidentifikasi <strong>process gaps</strong>, dan menyusun rekomendasi perbaikan untuk efektivitas operasional &amp; system utilization</li>
             </ul>
           </div>
@@ -533,22 +548,6 @@ footer small{color:#7d90a3}
               <li>Mengoordinasikan <strong>recruitment</strong>: manpower request, screening kandidat, koordinasi interview, rekomendasi seleksi, hingga onboarding preparation</li>
               <li>Melakukan <strong>competency gap analysis</strong>, menyusun training plan, serta memantau &amp; mengevaluasi efektivitas training</li>
             </ul>
-          </div>
-
-          <div class="doc-label"><i class="fa-solid fa-camera"></i> Dokumentasi Kegiatan</div>
-          <div class="doc-gallery">
-            <figure class="doc-item">
-              <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/exp1-1.jpg</span></div>
-              <figcaption>Requirement gathering pengembangan sistem bersama tim operasional</figcaption>
-            </figure>
-            <figure class="doc-item">
-              <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/exp1-2.jpg</span></div>
-              <figcaption>Sesi penyusunan &amp; sosialisasi SOP / Work Instruction</figcaption>
-            </figure>
-            <figure class="doc-item">
-              <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/exp1-3.jpg</span></div>
-              <figcaption>Koordinasi workforce planning dengan tim operasional</figcaption>
-            </figure>
           </div>
         </div>
       </div>
@@ -579,26 +578,11 @@ footer small{color:#7d90a3}
           </div>
 
           <div class="resp-group">
-            <div class="resp-title"><i class="fa-solid fa-certificate"></i> Standardisasi Sistem Manajemen</div>
+            <div class="resp-title"><i class="fa-solid fa-file-lines"></i> Dokumentasi Mutu &amp; Standardisasi</div>
             <ul>
-              <li>Mendukung standardisasi &amp; implementasi <strong>5 sistem manajemen</strong>: Quality Management System, K3, Environmental &amp; Mining, Anti-Bribery, dan Social Responsibility</li>
+              <li>Berkontribusi dalam penyusunan &amp; penanganan <strong>dokumen mutu perusahaan</strong> (SOP, Work Instruction, Standard, Form) lintas fungsi</li>
+              <li>Mendukung implementasi standar organisasi untuk memperkuat operational governance &amp; compliance</li>
             </ul>
-          </div>
-
-          <div class="doc-label"><i class="fa-solid fa-camera"></i> Dokumentasi Kegiatan</div>
-          <div class="doc-gallery">
-            <figure class="doc-item">
-              <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/exp2-1.jpg</span></div>
-              <figcaption>Pelaksanaan risk-based internal audit di lapangan</figcaption>
-            </figure>
-            <figure class="doc-item">
-              <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/exp2-2.jpg</span></div>
-              <figcaption>Sosialisasi &amp; implementasi standar sistem manajemen (ISO)</figcaption>
-            </figure>
-            <figure class="doc-item">
-              <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/exp2-3.jpg</span></div>
-              <figcaption>Sesi strategi bersama Top Management</figcaption>
-            </figure>
           </div>
         </div>
       </div>
@@ -617,19 +601,19 @@ footer small{color:#7d90a3}
       <p class="section-desc">Studi kasus proyek yang saya tangani dari analisis hingga implementasi.</p>
     </div>
 
-    <!-- CASE 1: GRAND DESIGN -->
+    <!-- CASE 1: LOGISTICS OPTIMIZATION -->
     <div class="case-card reveal">
       <div class="case-head">
         <div>
           <span class="case-badge">CASE STUDY 01 — FLAGSHIP</span>
-          <h3>Grand Design Improvement Departemen Logistik — Corporate Logistics Maturity Baseline &amp; Roadmap 36 Bulan</h3>
-          <div class="case-meta"><span>PT Bina Sarana Sukses — Corporate</span><span>Semester 2 — 2026</span></div>
+          <h3>Logistics Optimization</h3>
+          <div class="case-meta"><span>PT Bina Sarana Sukses — Corporate</span><span>Semester 2 — 2026</span><span>Maturity Baseline &amp; Roadmap 36 Bulan</span></div>
         </div>
         <span class="status run">● Eksekusi Berjalan</span>
       </div>
       <div class="case-section">
         <h4>Latar Belakang</h4>
-        <p>Perbaikan logistik yang menyebar di banyak site tidak efektif jika dijalankan sebagai proyek-proyek kecil yang terpisah. Saya menyusun <strong>Grand Design</strong> — rencana induk perbaikan departemen logistik yang menyatukan diagnosis berbasis data, prioritas, roadmap eksekusi, dan mekanisme kendali dalam satu kerangka 36 bulan.</p>
+        <p>Perbaikan logistik yang menyebar di banyak site tidak efektif jika dijalankan sebagai proyek-proyek kecil yang terpisah. Saya menyusun <strong>Grand Design Logistics Optimization</strong> — rencana induk perbaikan departemen logistik yang menyatukan diagnosis berbasis data, prioritas, roadmap eksekusi, dan mekanisme kendali dalam satu kerangka 36 bulan.</p>
       </div>
       <div class="case-metrics">
         <div class="cm-item"><div class="cm-num">91</div><div class="cm-lbl">Kriteria maturity assessment (SCOR-aligned)</div></div>
@@ -662,21 +646,21 @@ footer small{color:#7d90a3}
       </div>
       <div class="result-box">
         <div class="metric">🗺️</div>
-        <p><strong>Grand design menjadi peta jalan resmi perbaikan logistik 36 bulan</strong> — mengubah puluhan gap yang tersebar menjadi portofolio 8 workstream yang terukur, terprioritaskan, dan terkendali melalui PDCA + target SMART.</p>
+        <p><strong>Logistics Optimization menjadi peta jalan resmi perbaikan logistik 36 bulan</strong> — mengubah puluhan gap yang tersebar menjadi portofolio 8 workstream yang terukur, terprioritaskan, dan terkendali melalui PDCA + target SMART.</p>
       </div>
       <div class="doc-label"><i class="fa-solid fa-camera"></i> Dokumentasi Proyek</div>
       <div class="doc-gallery">
         <figure class="doc-item">
-          <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/gd-1.jpg</span></div>
-          <figcaption>Maturity assessment &amp; corporate baseline report</figcaption>
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/Zz4Hwzvc/Whats-App-Image-2026-11-11-at-10-01-52-PM.jpg" alt="Analisis awal — identifikasi maturity level saat ini, Dept Logistik PT BSS"></div>
+          <figcaption>Analisis awal — identifikasi maturity level saat ini, Dept Logistik PT BSS</figcaption>
         </figure>
         <figure class="doc-item">
-          <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/gd-2.jpg</span></div>
-          <figcaption>Pareto gap &amp; workstream prioritization</figcaption>
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/Q3f1XyPY/Whats-App-Image-2026-11-11-at-10-03-35-PM.jpg" alt="Siklus PDCA dalam penentuan langkah kerja Logistics Optimization"></div>
+          <figcaption>Siklus PDCA dalam penentuan langkah kerja Logistics Optimization</figcaption>
         </figure>
         <figure class="doc-item">
-          <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/gd-3.jpg</span></div>
-          <figcaption>Gantt 36 bulan &amp; target SMART per workstream</figcaption>
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/Gv4k2bdL/Whats-App-Image-2026-11-11-at-10-02-54-PM.jpg" alt="4 program utama yang menjadi dasar perbaikan Dept Logistik PT BSS"></div>
+          <figcaption>4 program utama yang menjadi dasar perbaikan Dept Logistik PT BSS</figcaption>
         </figure>
       </div>
     </div>
@@ -707,21 +691,21 @@ footer small{color:#7d90a3}
       <div class="doc-label"><i class="fa-solid fa-camera"></i> Dokumentasi Proyek</div>
       <div class="doc-gallery">
         <figure class="doc-item">
-          <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/case1-1.jpg</span></div>
-          <figcaption>Analisis proses gudang existing</figcaption>
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/27mDgbVV/Whats-App-Image-2026-10-30-at-10-11-13-AM.jpg" alt="Dokumentasi pengembangan sistem SAP WM"></div>
+          <figcaption>Dokumentasi pengembangan sistem SAP WM</figcaption>
         </figure>
         <figure class="doc-item">
-          <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/case1-2.jpg</span></div>
-          <figcaption>Penyusunan SOP &amp; Work Instruction</figcaption>
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/5gf7MkVT/Whats-App-Image-2026-10-30-at-10-37-07-AM.jpg" alt="Bisnis Proses WMS"></div>
+          <figcaption>Bisnis Proses WMS</figcaption>
         </figure>
         <figure class="doc-item">
-          <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/case1-3.jpg</span></div>
-          <figcaption>Validasi proses &amp; operational readiness</figcaption>
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/27mDgbVV/Whats-App-Image-2026-10-30-at-10-11-13-AM.jpg" alt="Implementasi Site"></div>
+          <figcaption>Implementasi Site</figcaption>
         </figure>
       </div>
     </div>
 
-    <!-- CASE 3: CONTINUOUS IMPROVEMENT -->
+    <!-- CASE 3: CONTINUOUS IMPROVEMENT SPARE PARTS -->
     <div class="case-card reveal d-2">
       <div class="case-head">
         <div>
@@ -750,17 +734,217 @@ footer small{color:#7d90a3}
       <div class="doc-label"><i class="fa-solid fa-camera"></i> Dokumentasi Proyek</div>
       <div class="doc-gallery">
         <figure class="doc-item">
-          <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/case2-1.jpg</span></div>
-          <figcaption>Observasi proses delivery &amp; receiving spare parts (Site TAJ)</figcaption>
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/x88RZmRY/Whats-App-Image-2026-11-12-at-4-37-10-PM.jpg" alt="Latar Belakang proyek improvement spare parts"></div>
+          <figcaption>Latar Belakang — proyek improvement proses delivery &amp; receiving spare parts</figcaption>
         </figure>
         <figure class="doc-item">
-          <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/case2-2.jpg</span></div>
-          <figcaption>Analisis peluang perbaikan bersama tim</figcaption>
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/gZMs5bp6/image.jpg" alt="Ruang Lingkup perbaikan proses delivery & receiving spare parts"></div>
+          <figcaption>Ruang Lingkup — perbaikan proses delivery &amp; receiving spare parts</figcaption>
         </figure>
         <figure class="doc-item">
-          <div class="doc-placeholder"><i class="fa-solid fa-image"></i><span>docs/case2-3.jpg</span></div>
-          <figcaption>Presentasi improvement di PT BSS Annual Convention</figcaption>
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/x88RZmRY/Whats-App-Image-2026-11-12-at-4-37-10-PM.jpg" alt="Hasil — inisiatif dipresentasikan di PT BSS Annual Convention"></div>
+          <figcaption>Hasil — inisiatif dipresentasikan di PT BSS Annual Convention</figcaption>
         </figure>
+      </div>
+    </div>
+
+    <!-- CASE 4: REDUCE COST F&B -->
+    <div class="case-card reveal">
+      <div class="case-head">
+        <div>
+          <span class="case-badge">CASE STUDY 04 — PROJECT IMPROVEMENT</span>
+          <h3>Reduce Cost Food &amp; Beverage 3% with Increase Order Accuracy</h3>
+          <div class="case-meta"><span>PT Bina Sarana Sukses — Area Tambang</span><span>Q2 2024</span><span>Integrasi Data Absensi × Pemesanan F&amp;B</span></div>
+        </div>
+        <span class="status done">✓ Selesai</span>
+      </div>
+      <div class="case-section">
+        <h4>Tantangan</h4>
+        <p>Biaya makan &amp; minum di area tambang belum optimal karena jumlah pemesanan tidak selalu akurat terhadap kehadiran aktual — makanan yang disiapkan melebihi kebutuhan. Dibutuhkan peningkatan akurasi pemesanan dengan menautkannya langsung ke <strong>data absensi</strong> karyawan.</p>
+      </div>
+      <div class="case-section">
+        <h4>Peran &amp; Aksi Saya</h4>
+        <ul>
+          <li>Menganalisis pola <strong>pemesanan makan &amp; minum</strong> di area tambang dibandingkan <strong>data absensi</strong> untuk mengidentifikasi gap akurasi pemesanan</li>
+          <li>Mengembangkan &amp; mengimplementasikan <strong>integrasi data absensi dengan sistem pemesanan F&amp;B</strong> — jumlah porsi yang disiapkan mengikuti kehadiran aktual</li>
+          <li>Memantau hasil implementasi: akurasi pemesanan meningkat dan biaya Food &amp; Beverage turun sebesar <strong>3%</strong></li>
+        </ul>
+      </div>
+      <div class="result-box">
+        <div class="metric">3% ↓</div>
+        <p><strong>Reduksi biaya Food &amp; Beverage</strong> tercapai melalui peningkatan akurasi pemesanan — integrasi data absensi memastikan jumlah makanan &amp; minuman yang disiapkan sesuai kehadiran aktual di area tambang.</p>
+      </div>
+      <div class="doc-label"><i class="fa-solid fa-camera"></i> Dokumentasi Proyek</div>
+      <div class="doc-gallery">
+        <figure class="doc-item">
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/dsqC8sDZ/Whats-App-Image-2026-11-12-at-4-48-41-PM.jpg" alt="Pemahaman Situasi — proyek Reduce Cost Food & Beverage"></div>
+          <figcaption>Pemahaman Situasi — kondisi awal biaya &amp; akurasi pemesanan F&amp;B di area tambang</figcaption>
+        </figure>
+        <figure class="doc-item">
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/XkrpryZg/Whats-App-Image-2026-11-12-at-4-48-56-PM.jpg" alt="Ruang Lingkup proyek — integrasi data absensi dengan pemesanan F&B"></div>
+          <figcaption>Ruang Lingkup — integrasi data absensi dengan pemesanan makan &amp; minum</figcaption>
+        </figure>
+        <figure class="doc-item">
+          <div class="wm-wrap"><img src="https://i.ibb.co.com/M5WrbVRw/Whats-App-Image-2026-11-12-at-4-50-30-PM.jpg" alt="Hasil — reduksi biaya F&B 3% dengan peningkatan akurasi pemesanan"></div>
+          <figcaption>Hasil — reduksi biaya F&amp;B 3% dengan peningkatan akurasi pemesanan</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERTIFIKASI ===== -->
+<section id="certifications">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Certifications &amp; Training</span>
+      <h2 class="section-title">Sertifikasi &amp; Training</h2>
+      <div class="title-bar"></div>
+      <p class="section-desc">Kredensial profesional yang mendukung keahlian saya.</p>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon"><i class="fa-solid fa-warehouse"></i></div>
+        <h3>Implementor SAP – Warehouse Management System</h3>
+        <p class="cert-meta"><i class="fa-solid fa-building"></i> CV. Intec Solusi Indonesia × PT Bina Sarana Sukses</p>
+        <p class="cert-meta"><i class="fa-solid fa-calendar"></i> September 2025 — Agustus 2026</p>
+        <p class="cert-meta" style="font-size:.83rem">Sertifikat implementor untuk pengembangan &amp; implementasi sistem Warehouse Management berbasis SAP — mendukung langsung proyek SAP WM di Logistics Dept.</p>
+        <div class="cert-links">
+          <button class="cert-toggle" type="button" data-target="#wmsGallery">Lihat Sertifikat <i class="fa-solid fa-chevron-down ci-down"></i><i class="fa-solid fa-chevron-up ci-open"></i></button>
+        </div>
+        <div class="collapse-box" id="wmsGallery">
+          <div class="doc-label" style="margin-top:18px"><i class="fa-solid fa-camera"></i> Bukti Sertifikat</div>
+          <div class="doc-gallery">
+            <figure class="doc-item">
+              <div class="wm-wrap"><img src="https://i.ibb.co.com/jknKy2bf/Sertifikat-Implementor-SAP-Warehouse-Management.png" alt="Bukti sertifikat Implementor SAP – Warehouse Management System"></div>
+              <figcaption>Bukti Sertifikat — Implementor SAP – Warehouse Management System</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="cert-card reveal d-1">
+        <div class="cert-icon"><i class="fa-solid fa-people-arrows"></i></div>
+        <h3>Development Talent Managerial (DTM)</h3>
+        <p class="cert-meta"><i class="fa-solid fa-building"></i> Kubik Leadership — Depok</p>
+        <p class="cert-meta"><i class="fa-solid fa-calendar"></i> 10–14 Februari 2025</p>
+        <span class="cert-no">BSS-DTM-003/2025/3/0019</span>
+        <p class="cert-meta" style="font-size:.83rem">Manajerial soft skills: leadership, communication, problem-solving, organizational effectiveness.</p>
+        <div class="cert-links">
+          <button class="cert-toggle" type="button" data-target="#dtmGallery">Lihat Sertifikat <i class="fa-solid fa-chevron-down ci-down"></i><i class="fa-solid fa-chevron-up ci-open"></i></button>
+        </div>
+        <div class="collapse-box" id="dtmGallery">
+          <div class="doc-label" style="margin-top:18px"><i class="fa-solid fa-camera"></i> Bukti Sertifikat</div>
+          <div class="doc-gallery">
+            <figure class="doc-item">
+              <div class="wm-wrap"><img src="https://i.ibb.co.com/RpmfSkdh/image-3.jpg" alt="Bukti sertifikat Development Talent Managerial (DTM)"></div>
+              <figcaption>Bukti Sertifikat — Development Talent Managerial (DTM)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+        <h3>Understanding Requirements of ISO 9001:2015, 45001:2018, 14001:2015, 37001:2016 &amp; Guidelines ISO 26000:2010</h3>
+        <p class="cert-meta"><i class="fa-solid fa-building"></i> Excellent Training &amp; Consultant — Jakarta</p>
+        <p class="cert-meta"><i class="fa-solid fa-calendar"></i> 1–3 April 2024</p>
+        <span class="cert-no">EXC-2024-6650</span>
+        <p class="cert-meta" style="font-size:.83rem">Compliance, standardisasi proses, dan continuous improvement berbasis standar ISO.</p>
+        <div class="cert-links">
+          <button class="cert-toggle" type="button" data-target="#isoGallery">Lihat Sertifikat <i class="fa-solid fa-chevron-down ci-down"></i><i class="fa-solid fa-chevron-up ci-open"></i></button>
+        </div>
+        <div class="collapse-box" id="isoGallery">
+          <div class="doc-label" style="margin-top:18px"><i class="fa-solid fa-camera"></i> Bukti Sertifikat</div>
+          <div class="doc-gallery">
+            <figure class="doc-item">
+              <div class="wm-wrap"><img src="https://i.ibb.co.com/hxrH2Jx5/image-4.jpg" alt="Bukti sertifikat Understanding Requirements of ISO Standards"></div>
+              <figcaption>Bukti Sertifikat — Understanding Requirements of ISO Standards</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="cert-card reveal d-1">
+        <div class="cert-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <h3>Improvement / Quality Control Circle (QCC)</h3>
+        <p class="cert-meta"><i class="fa-solid fa-building"></i> PT Intelektual Sinergi Indonesia — Jakarta</p>
+        <p class="cert-meta"><i class="fa-solid fa-calendar"></i> 21–22 Januari 2024</p>
+        <span class="cert-no">SER/24/ISI/TC-QCC/VII/JKT/0083</span>
+        <p class="cert-meta" style="font-size:.83rem">Kerangka PDCA, 7 tools pemecahan masalah &amp; 8 langkah QCC.</p>
+        <div class="cert-links">
+          <button class="cert-toggle" type="button" data-target="#qccGallery">Lihat Sertifikat <i class="fa-solid fa-chevron-down ci-down"></i><i class="fa-solid fa-chevron-up ci-open"></i></button>
+        </div>
+        <div class="collapse-box" id="qccGallery">
+          <div class="doc-label" style="margin-top:18px"><i class="fa-solid fa-camera"></i> Bukti Sertifikat</div>
+          <div class="doc-gallery">
+            <figure class="doc-item">
+              <div class="wm-wrap"><img src="https://i.ibb.co.com/ycWZKs82/image-5.jpg" alt="Bukti sertifikat Quality Control Circle (QCC)"></div>
+              <figcaption>Bukti Sertifikat — Quality Control Circle (QCC)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <h3>Inventory &amp; Warehousing</h3>
+        <p class="cert-meta"><i class="fa-solid fa-building"></i> United Tractor School Samarinda</p>
+        <p class="cert-meta"><i class="fa-solid fa-calendar"></i> 2026</p>
+        <p class="cert-meta" style="font-size:.83rem">Pendalaman knowledge inventory &amp; warehouse management untuk mendukung logistics system development.</p>
+        <div class="cert-links">
+          <button class="cert-toggle" type="button" data-target="#iwGallery">Lihat Sertifikat <i class="fa-solid fa-chevron-down ci-down"></i><i class="fa-solid fa-chevron-up ci-open"></i></button>
+        </div>
+        <div class="collapse-box" id="iwGallery">
+          <div class="doc-label" style="margin-top:18px"><i class="fa-solid fa-camera"></i> Bukti Sertifikat (2 dokumen)</div>
+          <div class="doc-gallery">
+            <figure class="doc-item">
+              <div class="wm-wrap"><img src="https://i.ibb.co.com/5XJcSSPP/image-1.jpg" alt="Bukti sertifikat Inventory & Warehousing — halaman 1"></div>
+              <figcaption>Bukti Sertifikat — Inventory &amp; Warehousing (1)</figcaption>
+            </figure>
+            <figure class="doc-item">
+              <div class="wm-wrap"><img src="https://i.ibb.co.com/Ldv3css8/image-2.jpg" alt="Bukti sertifikat Inventory & Warehousing — halaman 2"></div>
+              <figcaption>Bukti Sertifikat — Inventory &amp; Warehousing (2)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILL ===== -->
+<section id="skills" style="background:#fff">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Skills</span>
+      <h2 class="section-title">Keahlian Saya</h2>
+      <div class="title-bar"></div>
+      <p class="section-desc">Kombinasi technical skills dan core competency yang saling memperkuat.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-box reveal">
+        <h3><i class="fa-solid fa-gears"></i>Technical Skills</h3>
+        <div class="chips">
+          <span class="chip"><i class="fa-solid fa-cubes"></i>SAP WM &amp; IM</span>
+          <span class="chip"><i class="fa-solid fa-gears"></i>System Development &amp; Implementation</span>
+          <span class="chip"><i class="fa-solid fa-diagram-project"></i>Business Process Analysis, Standardization &amp; Improvement</span>
+          <span class="chip"><i class="fa-solid fa-users"></i>Workforce Planning</span>
+          <span class="chip"><i class="fa-solid fa-user-plus"></i>Recruitment Coordination</span>
+          <span class="chip"><i class="fa-solid fa-chart-simple"></i>Competency Gap Analysis</span>
+          <span class="chip"><i class="fa-solid fa-person-chalkboard"></i>Training Planning</span>
+          <span class="chip"><i class="fa-solid fa-magnifying-glass-chart"></i>Internal Audit</span>
+          <span class="chip"><i class="fa-solid fa-chess-knight"></i>Strategic Planning</span>
+        </div>
+      </div>
+      <div class="skill-box reveal d-1">
+        <h3><i class="fa-solid fa-medal"></i>Core Competency</h3>
+        <div class="chips">
+          <span class="chip"><i class="fa-solid fa-circle-check"></i>Analytical Thinking</span>
+          <span class="chip"><i class="fa-solid fa-circle-check"></i>Problem Solving</span>
+          <span class="chip"><i class="fa-solid fa-circle-check"></i>Project Management</span>
+          <span class="chip"><i class="fa-solid fa-circle-check"></i>Stakeholder Management</span>
+          <span class="chip"><i class="fa-solid fa-circle-check"></i>Cross-Functional Collaboration</span>
+          <span class="chip"><i class="fa-solid fa-circle-check"></i>Change Management</span>
+          <span class="chip"><i class="fa-solid fa-circle-check"></i>Continuous Improvement</span>
+          <span class="chip"><i class="fa-solid fa-circle-check"></i>Leadership</span>
+        </div>
       </div>
     </div>
   </div>
@@ -773,7 +957,7 @@ footer small{color:#7d90a3}
       <span class="section-tag">Testimonials</span>
       <h2 class="section-title">Apa Kata Rekan Kerja</h2>
       <div class="title-bar"></div>
-      <p class="section-desc">Rekomendasi asli dari LinkedIn — kolaborator &amp; tim lintas fungsi.</p>
+      <p class="section-desc">Rekomendasi asli dari LinkedIn — rekan kerja lintas fungsi, hingga atasan langsung.</p>
     </div>
     <div class="testi-wrap reveal" id="testiWrap">
       <div class="testi-stage" id="tStage">
@@ -789,10 +973,28 @@ footer small{color:#7d90a3}
 
         <div class="testi-card">
           <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+          <p class="testi-text">"Faqih is a proactive and dedicated professional with strong analytical, problem solving, and communication skills. He demonstrates excellent capabilities in System Development, Business Process Improvement. I highly recommend him for his professionalism, adaptability, and commitment to continuous improvement."</p>
+          <div class="testi-person">
+            <div class="testi-ava">TA</div>
+            <div><h4>Triono Afianto</h4><p>Atasan langsung — Spirt Menembus Batas · LinkedIn, Nov 2026</p></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
           <p class="testi-text">"Working with Faqih is highly productive. He focuses not only on developing logistics operational systems but also ensures that every process flow and standard operating procedure (SOP) is designed with cost-efficiency and data accuracy in mind. The systems he developed have been instrumental in helping us minimize variances and improve the transparency of logistics budget allocations. He is a professional who excels at bridging the gap between operational excellence and financial control."</p>
           <div class="testi-person">
             <div class="testi-ava">AL</div>
             <div><h4>Annisa Lutfiah</h4><p>Mine Engineer — Cost Control | Data Analyst | Operation Excellence · LinkedIn, Nov 2026</p></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+          <p class="testi-text">"Faqih di People &amp; System Development adalah definisi nyata dari kata 'sat-set'. Cepat dalam bekerja, cepat dalam belajar, dan cepat beradaptasi dengan sistem dan lingkungan baru. Tipe rekan kerja yang tidak perlu disuruh dua kali, karena sekali disuruh langsung Siap mas, Copy mas, Gasss mas 😄 Selain kompeten, Faqih juga pribadi yang menyenangkan untuk diajak kolaborasi. Sangat direkomendasikan!"</p>
+          <div class="testi-person">
+            <div class="testi-ava">FB</div>
+            <div><h4>Fahmi Ahmad Jailani Bukhari</h4><p>Warehouse Management &amp; Logistic Distribution — Part Analyst · LinkedIn, Nov 2026</p></div>
           </div>
         </div>
 
@@ -857,98 +1059,7 @@ footer small{color:#7d90a3}
         <button class="t-btn" id="tNext" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
     </div>
-    <p class="doc-note center" style="margin-top:16px">* Sumber: rekomendasi publik pada profil <a href="https://www.linkedin.com/in/muhammadfaqihmursofa" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:600">LinkedIn saya</a> — kutipan diringkas untuk keringkasan.</p>
-  </div>
-</section>
-
-<!-- ===== SERTIFIKASI ===== -->
-<section id="certifications" style="background:#fff">
-  <div class="container">
-    <div class="center reveal">
-      <span class="section-tag">Certifications &amp; Training</span>
-      <h2 class="section-title">Sertifikasi &amp; Training</h2>
-      <div class="title-bar"></div>
-      <p class="section-desc">Kredensial profesional yang mendukung keahlian saya.</p>
-    </div>
-    <div class="certs-grid">
-      <div class="cert-card reveal">
-        <div class="cert-icon"><i class="fa-solid fa-people-arrows"></i></div>
-        <h3>Development Talent Managerial (DTM)</h3>
-        <p class="cert-meta"><i class="fa-solid fa-building"></i> Kubik Leadership — Depok</p>
-        <p class="cert-meta"><i class="fa-solid fa-calendar"></i> 10–14 Februari 2025</p>
-        <span class="cert-no">BSS-DTM-003/2025/3/0019</span>
-        <p class="cert-meta" style="font-size:.83rem">Manajerial soft skills: leadership, communication, problem-solving, organizational effectiveness.</p>
-        <a href="certs/cert-dtm.jpg" class="cert-link" data-cert>Lihat Sertifikat <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      </div>
-      <div class="cert-card reveal d-1">
-        <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
-        <h3>Understanding Requirements of ISO 9001:2015, 45001:2018, 14001:2015, 37001:2016 &amp; Guidelines ISO 26000:2010</h3>
-        <p class="cert-meta"><i class="fa-solid fa-building"></i> Excellent Training &amp; Consultant — Jakarta</p>
-        <p class="cert-meta"><i class="fa-solid fa-calendar"></i> 1–3 April 2024</p>
-        <span class="cert-no">EXC-2024-6650</span>
-        <p class="cert-meta" style="font-size:.83rem">Compliance, standardisasi proses, dan continuous improvement berbasis standar ISO.</p>
-        <a href="certs/cert-iso.jpg" class="cert-link" data-cert>Lihat Sertifikat <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon"><i class="fa-solid fa-lightbulb"></i></div>
-        <h3>Improvement / Quality Control Circle (QCC)</h3>
-        <p class="cert-meta"><i class="fa-solid fa-building"></i> PT Intelektual Sinergi Indonesia — Jakarta</p>
-        <p class="cert-meta"><i class="fa-solid fa-calendar"></i> 21–22 Januari 2024</p>
-        <span class="cert-no">SER/24/ISI/TC-QCC/VII/JKT/0083</span>
-        <p class="cert-meta" style="font-size:.83rem">Kerangka PDCA, 7 tools pemecahan masalah &amp; 8 langkah QCC — <strong>Nilai akhir 86 (LULUS)</strong>.</p>
-        <a href="certs/cert-qcc.jpg" class="cert-link" data-cert>Lihat Sertifikat <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      </div>
-      <div class="cert-card reveal d-1">
-        <div class="cert-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
-        <h3>Inventory &amp; Warehousing</h3>
-        <p class="cert-meta"><i class="fa-solid fa-building"></i> United Tractor School Samarinda</p>
-        <p class="cert-meta"><i class="fa-solid fa-calendar"></i> 2026</p>
-        <p class="cert-meta" style="font-size:.83rem">Pendalaman knowledge inventory &amp; warehouse management untuk mendukung logistics system development.</p>
-      </div>
-    </div>
-    <p class="doc-note center" style="margin-top:20px">* Upload scan sertifikat ke folder <code>certs/</code> agar tombol "Lihat Sertifikat" berfungsi saat deploy.</p>
-  </div>
-</section>
-
-<!-- ===== SKILL ===== -->
-<section id="skills">
-  <div class="container">
-    <div class="center reveal">
-      <span class="section-tag">Skills</span>
-      <h2 class="section-title">Keahlian Saya</h2>
-      <div class="title-bar"></div>
-      <p class="section-desc">Kombinasi technical skills dan core competency yang saling memperkuat.</p>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-box reveal">
-        <h3><i class="fa-solid fa-gears"></i>Technical Skills</h3>
-        <div class="chips">
-          <span class="chip"><i class="fa-solid fa-cubes"></i>SAP WM &amp; IM</span>
-          <span class="chip"><i class="fa-solid fa-gears"></i>System Development &amp; Implementation</span>
-          <span class="chip"><i class="fa-solid fa-diagram-project"></i>Business Process Analysis, Standardization &amp; Improvement</span>
-          <span class="chip"><i class="fa-solid fa-users"></i>Workforce Planning</span>
-          <span class="chip"><i class="fa-solid fa-user-plus"></i>Recruitment Coordination</span>
-          <span class="chip"><i class="fa-solid fa-chart-simple"></i>Competency Gap Analysis</span>
-          <span class="chip"><i class="fa-solid fa-person-chalkboard"></i>Training Planning</span>
-          <span class="chip"><i class="fa-solid fa-magnifying-glass-chart"></i>Internal Audit</span>
-          <span class="chip"><i class="fa-solid fa-chess-knight"></i>Strategic Planning</span>
-          <span class="chip"><i class="fa-solid fa-lightbulb"></i>QCC</span>
-        </div>
-      </div>
-      <div class="skill-box reveal d-1">
-        <h3><i class="fa-solid fa-medal"></i>Core Competency</h3>
-        <div class="chips">
-          <span class="chip"><i class="fa-solid fa-circle-check"></i>Analytical Thinking</span>
-          <span class="chip"><i class="fa-solid fa-circle-check"></i>Problem Solving</span>
-          <span class="chip"><i class="fa-solid fa-circle-check"></i>Project Management</span>
-          <span class="chip"><i class="fa-solid fa-circle-check"></i>Stakeholder Management</span>
-          <span class="chip"><i class="fa-solid fa-circle-check"></i>Cross-Functional Collaboration</span>
-          <span class="chip"><i class="fa-solid fa-circle-check"></i>Change Management</span>
-          <span class="chip"><i class="fa-solid fa-circle-check"></i>Continuous Improvement</span>
-          <span class="chip"><i class="fa-solid fa-circle-check"></i>Leadership</span>
-        </div>
-      </div>
-    </div>
+    <p class="doc-note center" style="margin-top:16px">* Sumber: rekomendasi publik pada profil <a href="https://www.linkedin.com/in/muhammadfaqihmursofa" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:600">LinkedIn saya</a>.</p>
   </div>
 </section>
 
@@ -977,7 +1088,7 @@ footer small{color:#7d90a3}
         </a>
         <div class="c-card reveal d-3">
           <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
-          <div><h4>Lokasi</h4><p>Cianjur, Indonesia — Open to Jakarta &amp; sekitarnya</p></div>
+          <div><h4>Lokasi</h4><p>Jakarta Barat, Indonesia — Open to Jabodetabek &amp; site visits</p></div>
         </div>
       </div>
       <form id="contactForm" class="reveal d-1">
@@ -1011,11 +1122,37 @@ footer small{color:#7d90a3}
 
 <div class="lightbox" id="lightbox">
   <button class="lb-close" id="lbClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-  <img id="lbImg" src="" alt="Dokumentasi">
+  <div class="lb-frame" id="lbFrame">
+    <img id="lbImg" src="" alt="Dokumentasi">
+  </div>
   <p class="lb-cap" id="lbCap"></p>
 </div>
 
 <script>
+/* ============================================================
+   ⭐ FOTO PROFIL — TERPASANG ✅ (imgbb — seragam BSS + helm)
+============================================================ */
+const PHOTO_URL='https://i.ibb.co.com/bg2bzVN8/Whats-App-Image-2026-12-20-at-10-31-42-AM.jpg';
+if(PHOTO_URL){
+  const ring=document.querySelector('.photo-ring');
+  const ringInit=ring.querySelector('.photo-initials');
+  const av=document.querySelector('.avatar');
+  const avInit=av.querySelector('span');
+  const mkImg=()=>{
+    const i=document.createElement('img');
+    i.src=PHOTO_URL;
+    i.alt='Muhammad Faqih Mursofa';
+    i.addEventListener('error',()=>i.remove());
+    return i;
+  };
+  const h=mkImg();
+  h.addEventListener('load',()=>{if(ringInit)ringInit.style.display='none';});
+  ring.appendChild(h);
+  const a=mkImg();
+  a.addEventListener('load',()=>{if(avInit)avInit.style.display='none';});
+  av.appendChild(a);
+}
+
 const navbar=document.getElementById('navbar'),toTop=document.getElementById('toTop');
 window.addEventListener('scroll',()=>{
   navbar.classList.toggle('scrolled',window.scrollY>40);
@@ -1079,7 +1216,17 @@ eduToggle.addEventListener('click',()=>{
   eduToggle.innerHTML=open?'Sembunyikan <i class="fa-solid fa-chevron-up"></i>':'Munculkan 2 Proyek Kuliah <i class="fa-solid fa-chevron-down"></i>';
 });
 
-/* ===== Testimoni slider (1 kartu aktif, auto 7 detik, klik panah/dot) ===== */
+/* ===== Toggle: Bukti Sertifikat ===== */
+document.querySelectorAll('.cert-toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const box=document.querySelector(btn.dataset.target);
+    if(!box)return;
+    const open=box.classList.toggle('open');
+    btn.classList.toggle('open',open);
+  });
+});
+
+/* ===== Testimoni slider ===== */
 const tStage=document.getElementById('tStage');
 const tCards=Array.from(tStage.querySelectorAll('.testi-card'));
 const tDots=document.getElementById('tDots');
@@ -1121,24 +1268,26 @@ equalizeT();
 startT();
 
 /* ===== Lightbox ===== */
-const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbFrame=document.getElementById('lbFrame');
 lbImg.onerror=function(){
   lbImg.onerror=null;
   lb.classList.remove('show');
-  alert('Foto/sertifikat belum tersedia.\n\nCara mengisi:\n1. Foto dokumentasi: ganti placeholder dengan <img src="URL_FOTO" alt="...">\n2. Sertifikat: upload scan ke folder certs/ saat deploy');
+  alert('Gambar tidak dapat dimuat. Periksa koneksi internet, lalu muat ulang halaman.');
 };
-function openLB(src,cap){lbImg.src=src;lbCap.textContent=cap||'';lb.classList.add('show');}
+function openLB(src,cap,wm){
+  lbImg.src=src;
+  lbCap.textContent=cap||'';
+  lbFrame.classList.toggle('wm',!!wm);
+  lb.classList.add('show');
+}
 document.querySelectorAll('.doc-item').forEach(item=>{
   item.addEventListener('click',()=>{
     const img=item.querySelector('img');
-    if(img){openLB(img.src,item.querySelector('figcaption')?item.querySelector('figcaption').textContent:'');}
-    else{alert('Slot foto ini menunggu dokumentasi.\n\nCara mengisi: ganti <div class="doc-placeholder">...</div> dengan <img src="URL_FOTO" alt="deskripsi"> (URL foto dari postimages.org/imgbb — gunakan Direct link yang berakhiran .jpg)');}
-  });
-});
-document.querySelectorAll('[data-cert]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    e.preventDefault();
-    openLB(a.getAttribute('href'),a.closest('.cert-card').querySelector('h3').textContent);
+    if(img){
+      const wm=!!item.querySelector('.wm-wrap');
+      openLB(img.src,item.querySelector('figcaption')?item.querySelector('figcaption').textContent:'',wm);
+    }
+    else{alert('Slot foto ini menunggu dokumentasi.');}
   });
 });
 document.getElementById('lbClose').addEventListener('click',()=>lb.classList.remove('show'));
